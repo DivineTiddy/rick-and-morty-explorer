@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/provider/Providers";
 import { ThemeProvider } from "@/components/theme";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,16 +28,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#F2F2F2] text-black dark:bg-[#131129] dark:text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#F2F2F2] text-black dark:bg-[#131129] dark:text-white`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Providers>{children}</Providers>
-        </ThemeProvider>
+        <Suspense fallback={<div>Loading...</div>}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <Providers>{children}</Providers>
+          </ThemeProvider>
+        </Suspense>
       </body>
     </html>
   );
